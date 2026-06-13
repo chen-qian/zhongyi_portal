@@ -1,0 +1,18 @@
+{
+  "_vendor-cMIc1Lwv.js": {
+    "file": "assets/vendor-cMIc1Lwv.js",
+    "name": "vendor"
+  },
+  "js/main.js": {
+    "file": "assets/main-B3V9-ttH.js",
+    "name": "main",
+    "src": "js/main.js",
+    "isEntry": true,
+    "imports": [
+      "_vendor-cMIc1Lwv.js"
+    ],
+    "css": [
+      "assets/main-CB0D4vwP.css"
+    ]
+  }
+}

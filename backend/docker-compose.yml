@@ -1,0 +1,53 @@
+ version: "3.8"
+
+ services:
+   wordpress:
+     build:
+       context: .
+       dockerfile: Dockerfile
+     container_name: zhongyi-wordpress
+     ports:
+       - "8000:80"
+     environment:
+       WORDPRESS_DB_HOST: db:3306
+       WORDPRESS_DB_NAME: zhongyi
+       WORDPRESS_DB_USER: zhongyi
+       WORDPRESS_DB_PASSWORD: zhongyi_secret_2026
+       WORDPRESS_TABLE_PREFIX: zy_
+       WORDPRESS_DEBUG: 1
+     volumes:
+       - ./wp-content:/var/www/html/wp-content
+       - ./php.ini:/usr/local/etc/php/conf.d/extra.ini:ro
+     depends_on:
+       - db
+     restart: unless-stopped
+
+   db:
+     image: mysql:8.0
+     container_name: zhongyi-db
+     ports:
+       - "3307:3306"
+     environment:
+       MYSQL_ROOT_PASSWORD: root_secret_2026
+       MYSQL_DATABASE: zhongyi
+       MYSQL_USER: zhongyi
+       MYSQL_PASSWORD: zhongyi_secret_2026
+     volumes:
+       - db_data:/var/lib/mysql
+     restart: unless-stopped
+
+   phpmyadmin:
+     image: phpmyadmin:latest
+     container_name: zhongyi-phpmyadmin
+     ports:
+       - "8080:80"
+     environment:
+       PMA_HOST: db
+       PMA_PORT: 3306
+       UPLOAD_LIMIT: 128M
+     depends_on:
+       - db
+     restart: unless-stopped
+
+ volumes:
+   db_data:
