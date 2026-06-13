@@ -1,0 +1,24 @@
+ # OS
+ .DS_Store
+ Thumbs.db
+
+ # IDE
+ .idea/
+ .vscode/
+ *.swp
+ *.swo
+
+ # Docker
+ backend/db_data/
+
+ # Node
+ front/node_modules/
+ front/dist/
+
+ # WordPress
+ backend/wp-content/uploads/
+ backend/wp-content/upgrade/
+
+ # .env files
+ .env
+ .env.local
